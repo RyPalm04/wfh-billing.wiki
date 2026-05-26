@@ -47,6 +47,8 @@ Replace `ApiKeyAuthFilter` with a JWT validation filter. Spring Security's JWT d
 
 **Desktop app:** API key auth maintained as a separate path short-term — no Supabase SDK for JavaFX. To be revisited once the web app is fully validated.
 
+**User management:** Tenant admins invite users up to their purchased seat limit. Users cannot self-associate with a tenant — access is controlled by the admin. Seat count is enforced on invite — exceeding the limit requires a Stripe tier upgrade.
+
 ---
 
 ### #36 — Admin portal — tenant management
@@ -59,14 +61,17 @@ Capabilities: view all tenants and subscription status, suspend or deactivate ac
 
 ### #37 — Billing and payments
 
-Stripe Billing with a monthly subscription product. Stripe hosted checkout — no custom payment UI needed.
+Stripe Billing with tiered seat-based pricing. Stripe hosted checkout — no custom payment UI needed.
+
+**Pricing tiers (indicative):** 1 user, 2–5 users, 6–20 users. Tenant selects their tier at signup. Upgrading a tier is self-service via Stripe's customer portal.
 
 **Webhook events to handle:**
 - `customer.subscription.created` → create tenant record, assign `tenant_id`, seed default catalog, activate account
 - `invoice.payment_failed` → notify tenant
 - `customer.subscription.deleted` → deactivate account, return 401 on API access
+- `customer.subscription.updated` → update seat limit when tenant upgrades or downgrades tier
 
-Subscription status checked on every authenticated request.
+Subscription status and seat limit checked on every authenticated request.
 
 ---
 
@@ -134,11 +139,17 @@ Dependencies drive this sequence — auth and data isolation are the foundation 
 | API key preserved for desktop short-term | No Supabase SDK for JavaFX; pragmatic until web app is the primary client |
 | JasperReports until dynamic catalogs needed | No point migrating the PDF layer before multi-tenant catalog support is actually required |
 | OpenHTMLtoPDF + Thymeleaf for dynamic PDF | DynamicReports is not actively maintained; HTML/CSS templates are more maintainable and dynamic content is trivial |
+| Existing WFH data becomes tenant 0 | Preserves data intact and keeps a permanent test tenant in place; tenant 0 excluded from subscription/billing checks |
+| Seat-based pricing tiers | Natural fit for funeral home team sizes; Stripe handles tier upgrades self-service via customer portal |
+| Invite-based user management | Tenant admin controls access; prevents unauthorized self-association with a tenant |
+| Desktop app as optional paid add-on | Offline capability is a real differentiator for rural funeral homes with unreliable internet; positions desktop as a premium tier rather than a maintenance burden |
 
 ---
 
 ## Open Questions
 
-- What happens to existing Wright Funeral Home data during the migration to multi-tenant? Does it become tenant 1, or is it migrated separately?
-- Does the desktop app eventually get migrated to JWT auth, or is it sunsetted in favour of the web app?
-- Should tenant admins be able to invite additional staff users, or is signup always individual?
+- What are the exact seat tier price points?
+- Does the desktop add-on require its own Stripe product/price, or is it a line item on the existing subscription?
+- How does offline sync work on the desktop — what is the conflict resolution strategy if a statement is edited both offline and online before sync?
+- When a tenant downgrades their seat tier below their current user count, what happens to the excess users?
+- Should tenant 0 (Wright Funeral Home) have a separate environment flag to prevent it from appearing in any platform-level reporting or billing dashboards?
