@@ -155,6 +155,32 @@ Dependencies drive this sequence — auth and data isolation are the foundation 
 
 ---
 
+## Deployment and Rollout Strategy
+
+Once there are paying customers on shared infrastructure, a bad deploy affects all tenants simultaneously. A phased rollout strategy mitigates this risk.
+
+### Feature Flags
+
+Feature flags allow new functionality to be enabled per tenant before rolling out to everyone. This is the primary tool for phased rollouts in a multi-tenant SaaS.
+
+- A `tenant_features` table (or a JSONB column on `tenants`) stores enabled flags per tenant
+- New features ship behind a flag and are enabled for tenant 0 (internal) first
+- Validated on tenant 0 → enabled for one or two pilot tenants → rolled out to all
+
+### Rollout Order
+
+1. **Tenant 0 (internal)** — always first; catches obvious breakage with no customer impact
+2. **Pilot tenants** — one or two early customers who have opted in to early access
+3. **General availability** — flag removed, feature enabled for all tenants by default
+
+### Considerations for v2.0.0
+
+- Keep the feature flag table simple at first — a JSONB column on `tenants` avoids a separate table and schema migration for every new flag
+- Platform admin portal (#36) should expose a UI for toggling flags per tenant
+- A lapsed or cancelled subscription should not be used as a pilot tenant — only active paying customers
+
+---
+
 ## Decision Log
 
 | Decision | Rationale |
