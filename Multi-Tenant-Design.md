@@ -163,8 +163,29 @@ Dependencies drive this sequence — auth and data isolation are the foundation 
 
 ## Open Questions
 
+**Pricing**
 - What are the exact seat tier price points?
 - Does the desktop add-on require its own Stripe product/price, or is it a line item on the existing subscription?
-- How does offline sync work on the desktop — what is the conflict resolution strategy if a statement is edited both offline and online before sync?
+- Is there a free trial period before requiring payment? If so, how long, and does it affect the onboarding flow?
+- What does a campus/group plan look like — flat rate per location, per-location seat tiers, or something else?
+
+**Access and subscriptions**
 - When a tenant downgrades their seat tier below their current user count, what happens to the excess users?
+- Is there a grace period when a subscription lapses before access is revoked, or is it immediate?
+- What is the data retention policy when a tenant cancels — soft delete, hard delete, or archival?
+
+**Multi-location (#45)**
+- Does each location have its own branding and catalog, or do they inherit from the group?
+- Can a group admin view statements across all locations?
+- Does billing roll up to the parent account or is each location billed separately?
+
+**Desktop**
+- How does offline sync work on the desktop — what is the conflict resolution strategy if a statement is edited both offline and online before sync?
+- Does the desktop app eventually get migrated to JWT auth, or is it sunsetted in favour of the web app?
+
+**Settings**
+- What other settings beyond sales tax rate belong in `tenant_settings`? (e.g. default payment terms, statement footer text)
+- What email provider handles transactional emails (invites, payment notifications)? SendGrid is the likely candidate but not decided.
+
+**Infrastructure**
 - Should tenant 0 (Wright Funeral Home) have a separate environment flag to prevent it from appearing in any platform-level reporting or billing dashboards?
