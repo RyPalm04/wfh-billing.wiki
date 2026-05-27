@@ -127,6 +127,20 @@ Self-service — no manual provisioning by the platform owner.
 
 ---
 
+## Phasing — Commercial vs. Multi-Tenant
+
+Commercial revenue and multi-tenant infrastructure are related but separable. The recommended phasing:
+
+**Phase 1 — Commercial beta (manual onboarding)**
+Build #34 (tenant_id isolation) as a standalone step. This allows a second paying customer to be onboarded manually — their data is isolated from tenant 0, but there is no self-service signup, auth, or billing yet. Revenue can flow before the full SaaS stack is built.
+
+**Phase 2 — Self-service SaaS**
+Build the remaining epic issues (#35, #37, #40, #36, #38, #41) to replace manual onboarding with a fully automated self-service flow. This is what makes the platform scalable.
+
+The distinction matters because Phase 1 is achievable with a single migration and minimal API changes, while Phase 2 is a significant engineering effort. Taking on a paying customer in Phase 1 validates the market before committing to Phase 2.
+
+---
+
 ## Build Order
 
 Dependencies drive this sequence — auth and data isolation are the foundation everything else sits on.
@@ -158,6 +172,7 @@ Dependencies drive this sequence — auth and data isolation are the foundation 
 | Desktop app as optional paid add-on | Offline capability is a real differentiator for rural funeral homes with unreliable internet; positions desktop as a premium tier rather than a maintenance burden |
 | `tenant_settings` table from day one | Named for its eventual multi-tenant purpose so no rename migration is needed — adding `tenant_id` is sufficient when porting to multi-tenant |
 | Sales tax rate auto-suggest from location | Tax rate lookup APIs (e.g. TaxJar) can pre-populate the rate during onboarding based on address, but admin must confirm — funeral service taxability varies by state and a generic API won't reflect jurisdiction-specific exemptions |
+| Commercial before full multi-tenant | #34 (tenant_id isolation) can be built standalone to enable manual onboarding of a paying customer before the full self-service SaaS stack is ready — validates the market with less upfront engineering |
 
 ---
 
