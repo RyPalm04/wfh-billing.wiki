@@ -7,7 +7,7 @@
 | Milestone | Description | Target |
 |-----------|-------------|--------|
 | Beta | Bug fixes and settings page — validate before prod | May 2026 |
-| v1.0.0 | Production release — single tenant, portfolio-ready | June 2026 |
+| v1.1.0 | Production release — single tenant, portfolio-ready | June 2026 |
 | v2.0.0 | Multi-tenant SaaS — core infrastructure and self-service onboarding | November 2026 |
 | v2.x | Statement and catalog management enhancements + FTC GPL generation | January 2027 |
 | v3.0.0 | Reporting, UX, and audit features | March 2027 |
@@ -27,13 +27,13 @@ gantt
     dateFormat  YYYY-MM-DD
     axisFormat  %b %Y
 
-    section Beta / v1.0.0
+    section Beta / v1.1.0
     Fix #42 salesTaxRate NPE         :done, 2026-05-27, 2026-05-30
     Fix #46 cold start latency       :done, 2026-05-27, 2026-05-30
     Build #44 settings page          :active, 2026-05-27, 2026-05-30
     Beta validation                  :2026-05-29, 2026-05-30
     Code cleanup (Refactoring Work)  :2026-06-01, 2026-06-30
-    v1.0.0 prod release              :milestone, 2026-06-30, 1d
+    v1.1.0 prod release              :milestone, 2026-06-30, 1d
 
     section v2.0.0 — Multi-tenant
     #35 Auth and user management     :2026-06-01, 2026-07-15
@@ -82,7 +82,7 @@ gantt
 
 ## Version Details
 
-### Beta / v1.0.0 — June 2026
+### Beta / v1.1.0 — June 2026
 - #42 Fix salesTaxRate NPE (API)
 - #44 Web app settings page — sales tax rate
 - #46 Cold start latency fix
