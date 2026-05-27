@@ -103,6 +103,19 @@ JasperReports stays in place until this feature is actively needed.
 
 ---
 
+### #45 — Multi-location support — funeral home groups (backlog)
+
+Some operators run multiple locations under a single business entity. This introduces a third organizational tier: **group → location → user**. A dedicated "campus" plan priced per location is more appropriate than a high seat-count tier.
+
+**Design questions to resolve before building:**
+- Does each location have its own branding and catalog, or do they inherit from the group?
+- Can a group admin view across all locations?
+- Does billing roll up to the parent or per location?
+
+Has implications for #34, #36, #38, and #41 — should be considered before the multi-tenant data model is finalized.
+
+---
+
 ## Tenant Onboarding Flow
 
 Self-service — no manual provisioning by the platform owner.
