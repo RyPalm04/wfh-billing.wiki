@@ -143,6 +143,8 @@ Dependencies drive this sequence — auth and data isolation are the foundation 
 | Seat-based pricing tiers | Natural fit for funeral home team sizes; Stripe handles tier upgrades self-service via customer portal |
 | Invite-based user management | Tenant admin controls access; prevents unauthorized self-association with a tenant |
 | Desktop app as optional paid add-on | Offline capability is a real differentiator for rural funeral homes with unreliable internet; positions desktop as a premium tier rather than a maintenance burden |
+| `tenant_settings` table from day one | Named for its eventual multi-tenant purpose so no rename migration is needed — adding `tenant_id` is sufficient when porting to multi-tenant |
+| Sales tax rate auto-suggest from location | Tax rate lookup APIs (e.g. TaxJar) can pre-populate the rate during onboarding based on address, but admin must confirm — funeral service taxability varies by state and a generic API won't reflect jurisdiction-specific exemptions |
 
 ---
 
