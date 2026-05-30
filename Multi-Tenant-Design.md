@@ -173,7 +173,7 @@ Feature flags allow new functionality to be enabled per tenant before rolling ou
 2. **Pilot tenants** — one or two early customers who have opted in to early access
 3. **General availability** — flag removed, feature enabled for all tenants by default
 
-### Considerations for v2.0.0
+### Considerations for v3.0.0
 
 - Keep the feature flag table simple at first — a JSONB column on `tenants` avoids a separate table and schema migration for every new flag
 - Platform admin portal (#36) should expose a UI for toggling flags per tenant
