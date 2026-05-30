@@ -181,6 +181,24 @@ Feature flags allow new functionality to be enabled per tenant before rolling ou
 
 ---
 
+## Desktop App — 2.x Polish
+
+Items deferred from v2.0.0 to avoid scope creep, but worth addressing before commercial launch or a major 2.x release.
+
+### Windows 11 title bar theming
+
+JavaFX uses native Win32 window decorations but does not implement the Windows 11 DWM APIs that control Mica material, acrylic effects, and accent color on the title bar. The app inherits dark/light mode correctly but ignores custom accent colours and the Mica/acrylic look.
+
+**What is needed:**
+- Add JNA dependency to call `DwmSetWindowAttribute` from `dwmapi.dll`
+- Extract the native HWND from the JavaFX Stage via `com.sun.glass.ui.Window` (requires `--add-opens` JVM flag in jpackage args)
+- Apply `DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR`, and `DWMWA_SYSTEMBACKDROP_TYPE` (Mica) where supported
+- Guard behind a Windows 11 22H2+ version check — Windows 10 installs must not be affected
+
+**Effort:** approximately one day. Main risk is HWND extraction from JavaFX internals under Java 21 module encapsulation.
+
+---
+
 ## Decision Log
 
 | Decision | Rationale |
