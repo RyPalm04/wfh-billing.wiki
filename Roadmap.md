@@ -7,15 +7,15 @@
 | Milestone | Description | Target |
 |-----------|-------------|--------|
 | Beta | Bug fixes and settings page — validate before prod | May 2026 |
-| v1.1.0 | Production release — single tenant, portfolio-ready | June 2026 |
-| v2.0.0 | Multi-tenant SaaS — core infrastructure and self-service onboarding | November 2026 |
-| v2.x | Statement and catalog management enhancements + FTC GPL generation | January 2027 |
-| v3.0.0 | Reporting, UX, and audit features | March 2027 |
-| v3.x | FTC Funeral Rule compliance tooling | June 2027 |
-| v4.0.0 | Accounts receivable and family portal | December 2027 |
+| v2.0.0 | Production release — single tenant, portfolio-ready | June 2026 |
+| v3.0.0 | Multi-tenant SaaS — core infrastructure and self-service onboarding | November 2026 |
+| v3.x | Statement and catalog management enhancements + FTC GPL generation | January 2027 |
+| v4.0.0 | Reporting, UX, and audit features | March 2027 |
+| v4.x | FTC Funeral Rule compliance tooling | June 2027 |
+| v5.0.0 | Accounts receivable and family portal | December 2027 |
 | Mobile | Mobile app — future consideration | TBD |
 
-**Commercial launch at end of v2.0.0.** v2.x and beyond are active development while customers are already paying.
+**Commercial launch at end of v3.0.0.** v3.x and beyond are active development while customers are already paying.
 
 ---
 
@@ -27,15 +27,15 @@ gantt
     dateFormat  YYYY-MM-DD
     axisFormat  %b %Y
 
-    section Beta / v1.1.0
+    section Beta / v2.0.0
     Fix #42 salesTaxRate NPE         :done, 2026-05-27, 2026-05-30
     Fix #46 cold start latency       :done, 2026-05-27, 2026-05-30
     Build #44 settings page          :active, 2026-05-27, 2026-05-30
     Beta validation                  :2026-05-29, 2026-05-30
     Code cleanup (Refactoring Work)  :2026-06-01, 2026-06-30
-    v1.1.0 prod release              :milestone, 2026-06-30, 1d
+    v2.0.0 prod release              :milestone, 2026-06-30, 1d
 
-    section v2.0.0 — Multi-tenant
+    section v3.0.0 — Multi-tenant
     #35 Auth and user management     :2026-06-01, 2026-07-15
     #34 Data isolation               :2026-07-01, 2026-08-15
     #37 Billing and payments         :2026-08-01, 2026-09-15
@@ -44,34 +44,34 @@ gantt
     #38 Custom branding              :2026-10-01, 2026-10-31
     #44 Settings — per tenant        :2026-10-15, 2026-11-15
     #41 Tenant catalog + PDF         :2026-10-15, 2026-11-15
-    v2.0.0 release                   :milestone, 2026-11-15, 1d
+    v3.0.0 release                   :milestone, 2026-11-15, 1d
 
-    section v2.x — Enhancements
+    section v3.x — Enhancements
     #47 Statement templates          :2026-11-16, 2026-12-15
     #48 Statement duplication        :2026-11-16, 2026-12-01
     #49 Internal notes               :2026-12-01, 2026-12-15
     #50 Reorder catalog items        :2026-12-15, 2027-01-15
     #51 Enable/disable catalog items :2026-12-15, 2027-01-15
     GPL generation                   :2026-12-15, 2027-01-15
-    v2.x release                     :milestone, 2027-01-15, 1d
+    v3.x release                     :milestone, 2027-01-15, 1d
 
-    section v3.0.0 — Reporting and UX
+    section v4.0.0 — Reporting and UX
     #52 Reporting dashboard          :2027-01-16, 2027-02-28
     #53 Email PDF from app           :2027-02-01, 2027-02-28
     #54 Statement status tracking    :2027-02-15, 2027-03-15
     #55 Audit log                    :2027-03-01, 2027-03-31
-    v3.0.0 release                   :milestone, 2027-03-31, 1d
+    v4.0.0 release                   :milestone, 2027-03-31, 1d
 
-    section v3.x — Compliance
+    section v4.x — Compliance
     FTC itemization validation       :2027-04-01, 2027-05-15
     Disclosure acknowledgment        :2027-04-01, 2027-05-31
     FTC audit trail                  :2027-05-01, 2027-06-15
-    v3.x release                     :milestone, 2027-06-15, 1d
+    v4.x release                     :milestone, 2027-06-15, 1d
 
-    section v4.0.0 — AR and Family Portal
+    section v5.0.0 — AR and Family Portal
     Accounts receivable              :2027-06-16, 2027-09-30
     Family portal                    :2027-08-01, 2027-11-30
-    v4.0.0 release                   :milestone, 2027-11-30, 1d
+    v5.0.0 release                   :milestone, 2027-11-30, 1d
 
     section Commercial target
     Commercially available           :milestone, 2026-11-15, 1d
@@ -82,7 +82,7 @@ gantt
 
 ## Version Details
 
-### Beta / v1.1.0 — June 2026
+### Beta / v2.0.0 — June 2026
 - #42 Fix salesTaxRate NPE (API)
 - #44 Web app settings page — sales tax rate
 - #46 Cold start latency fix
@@ -90,7 +90,7 @@ gantt
 - Code cleanup — see [Refactoring Work](Refactoring-Work) (API, web, desktop)
 - Promote beta → master, swap README demo URL
 
-### v2.0.0 — November 2026
+### v3.0.0 — November 2026
 Multi-tenant SaaS core. See [Multi-Tenant Design](Multi-Tenant-Design) for full details.
 - #34 Multi-tenant data isolation
 - #35 Authentication and user management
@@ -103,9 +103,9 @@ Multi-tenant SaaS core. See [Multi-Tenant Design](Multi-Tenant-Design) for full 
 - #44 Settings extended to per-tenant scope
 - #45 Multi-location support (backlog — evaluate before finalizing data model)
 
-**Commercial launch at v2.0.0.**
+**Commercial launch at v3.0.0.**
 
-### v2.x — January 2027
+### v3.x — January 2027
 Statement and catalog management enhancements, plus FTC General Price List generation.
 - #47 Statement templates
 - #48 Statement duplication
@@ -114,20 +114,20 @@ Statement and catalog management enhancements, plus FTC General Price List gener
 - #51 Enable/disable catalog items
 - GPL generation — export a compliant FTC General Price List document from the tenant's catalog
 
-### v3.0.0 — March 2027
+### v4.0.0 — March 2027
 Reporting, UX, and audit features.
 - #52 Revenue and statement reporting dashboard
 - #53 Email PDF directly from the app
 - #54 Statement status tracking
 - #55 Audit log — statement activity
 
-### v3.x — June 2027
-FTC Funeral Rule compliance tooling, building on the audit log from v3.0.0.
+### v4.x — June 2027
+FTC Funeral Rule compliance tooling, building on the audit log from v4.0.0.
 - FTC itemization validation — flag statements that don't meet required itemization rules
 - Disclosure acknowledgment tracking — record when families have received and acknowledged required disclosures
 - FTC audit trail — exportable compliance report per statement
 
-### v4.0.0 — December 2027
+### v5.0.0 — December 2027
 Accounts receivable and family-facing portal.
 - Accounts receivable — payment tracking, partial payments, payment plans, outstanding balance views
 - Family portal — read-only statement access, approval workflow, and online payment via Stripe
