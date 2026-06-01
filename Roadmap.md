@@ -21,6 +21,8 @@
 
 ## Gantt
 
+See the [Roadmap view on GitHub Projects](https://github.com/users/RyPalm04/projects/2/views/3) for the live interactive Gantt chart.
+
 ```mermaid
 gantt
     title WFH Billing Release Timeline
@@ -44,7 +46,7 @@ gantt
     #36 Admin portal                 :2026-09-15, 2026-10-31
     #38 Custom branding              :2026-10-01, 2026-10-31
     #43 Sales tax rate per tenant    :2026-10-15, 2026-11-15
-    #71 Settings — per tenant         :2026-10-15, 2026-11-15
+    #71 Settings — per tenant        :2026-10-15, 2026-11-15
     #41 Tenant catalog + PDF         :2026-10-15, 2026-11-15
     v3.0.0 release                   :milestone, 2026-11-15, 1d
 
