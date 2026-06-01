@@ -23,6 +23,16 @@ Evolve the WFH Billing Statement Generator from a single-tenant application into
 
 ---
 
+## API Versioning
+
+Introduce a `/v1` URL prefix across all endpoints at the v3.0.0 boundary. This is a deliberate breaking change aligned with the multi-tenant rollout — clients (web app, desktop app) will update at the same time.
+
+**Implementation:** a single `WebMvcConfigurer` that sets the global path prefix. No controller changes needed. When v3.x or v4.0.0 endpoints diverge from v1 behaviour, a `v2` path can be introduced on a per-controller basis.
+
+This is the right moment to version because multi-tenant auth and data isolation already require client updates — bundling URL versioning into the same release avoids a second breaking-change window.
+
+---
+
 ## Issue Breakdown
 
 ### #34 — Multi-tenant data isolation

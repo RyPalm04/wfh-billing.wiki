@@ -92,6 +92,7 @@ gantt
 
 ### v3.0.0 — November 2026
 Multi-tenant SaaS core. See [Multi-Tenant Design](Multi-Tenant-Design) for full details.
+- API URL versioning — introduce `/v1` prefix globally via `WebMvcConfigurer` (breaking change, aligned with multi-tenant rollout)
 - #34 Multi-tenant data isolation
 - #35 Authentication and user management
 - #36 Admin portal — tenant management
