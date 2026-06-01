@@ -126,6 +126,107 @@ Has implications for #34, #36, #38, and #41 — should be considered before the 
 
 ---
 
+## Control Number Architecture
+
+Control numbers are sequential, per-tenant document identifiers visible on printed statements. They must be gapless within a tenant, isolated across tenants, and safe under concurrent saves from multiple employees.
+
+### Data model
+
+Store the prefix and the sequential counter as separate columns — never as a single concatenated string. String manipulation queries against a growing table are a performance trap.
+
+| Column | Type | Example (Tenant A) | Example (Tenant B) |
+|--------|------|-------------------|-------------------|
+| `tenant_prefix` | `VARCHAR(6)` | `PLMR` | `BRKR` |
+| `control_number` | `BIGINT` | `1001` | `1001` |
+
+A composite unique constraint enforces per-tenant uniqueness:
+
+```sql
+UNIQUE (tenant_id, control_number)
+```
+
+The display string (`PLMR-1001`) is assembled in the API DTO — not stored.
+
+### Tenant prefix
+
+Auto-derived from the funeral home name on signup (e.g. "Palmer Funeral Home" → `PLMR`). Customisable in tenant settings. Stored on the `tenants` table.
+
+### Assignment strategy — late binding
+
+The control number is assigned at the moment the statement is saved, not when the employee opens the form. This eliminates abandoned reservations and requires no lock table.
+
+On save, the service layer fetches `MAX(control_number)` for the tenant, increments it, and writes the statement in a single transaction.
+
+### Concurrency — optimistic retry
+
+Rather than pessimistic locking, a unique constraint violation is used as the concurrency signal. Two employees saving simultaneously is rare; the second write retries once with a fresh `MAX()` query:
+
+```java
+@Transactional
+public Statement saveStatement(Statement statement, String tenantPrefix) {
+    statement.setTenantPrefix(tenantPrefix);
+    statement.setControlNumber(
+        statementRepository.findMaxControlNumberByTenant(tenantId) + 1);
+    try {
+        return statementRepository.save(statement);
+    } catch (DataIntegrityViolationException e) {
+        statement.setControlNumber(
+            statementRepository.findMaxControlNumberByTenant(tenantId) + 1);
+        return statementRepository.save(statement);
+    }
+}
+```
+
+### Offline desktop behaviour
+
+While offline, the desktop app displays a local placeholder (`PLMR-DRAFT-01`). When the outbox queue syncs, the backend applies late binding, stamps the real control number, and returns it to the desktop cache.
+
+---
+
+## Desktop Offline Sync Architecture
+
+The JavaFX desktop app targets funeral homes with unreliable internet. The app must remain fully functional offline — network state should never block the UI.
+
+### Pattern: Write-behind cache with outbox
+
+```
+[JavaFX UI] ──▶ [Local Embedded DB] ──▶ [Outbox Table]
+                                               │
+                                       Background sync thread
+                                               │  (polls health check)
+                                               ▼
+                                        [Spring Boot API]
+```
+
+1. Every user action writes to the local embedded database first. The UI responds immediately — no network round-trip in the critical path.
+2. Each local write appends a record to an `outbox` table: `(action, entity_type, local_id, sync_status)`.
+3. A background thread periodically pings the API health endpoint. On a live connection it drains the queue in order, marking rows `SYNCED`. On failure it sleeps and retries.
+
+### Embedded database
+
+SQLite or H2 embedded in the JavaFX app. ACID compliance protects against mid-write corruption if the machine loses power. Querying by `sync_status` is trivial with SQL; raw JSON/CSV files are not considered.
+
+### ID strategy — composite keys
+
+The API uses auto-incrementing `Long` primary keys. The desktop cannot know the real ID before syncing. Adding a second column resolves this without changing the web app's logic:
+
+| Column | Purpose |
+|--------|---------|
+| `id` (Long) | Real database PK — assigned by the backend on first sync |
+| `offline_sync_id` (UUID) | Client-generated on the desktop; used as the idempotency key during sync |
+
+**Web app:** unaffected — always online, always uses `id`.
+
+**Desktop sync endpoint:** `POST /v1/statements/sync` accepts `offline_sync_id`. The backend checks whether that UUID has already been saved (idempotency); if so it returns `200 OK` with the existing record. If not, it saves the statement, applies late-binding control number assignment, and returns the real `id` and `control_number` to the desktop, which updates its local cache.
+
+### Spotty connection handling
+
+- The background thread uses exponential back-off rather than a fixed interval.
+- Partial sync is safe because each outbox record is processed and acknowledged individually.
+- The user is never blocked or shown a timeout dialog — the queue simply grows until connectivity resumes.
+
+---
+
 ## Tenant Onboarding Flow
 
 Self-service — no manual provisioning by the platform owner.
@@ -227,6 +328,13 @@ JavaFX uses native Win32 window decorations but does not implement the Windows 1
 | `tenant_settings` table from day one | Named for its eventual multi-tenant purpose so no rename migration is needed — adding `tenant_id` is sufficient when porting to multi-tenant |
 | Sales tax rate auto-suggest from location | Tax rate lookup APIs (e.g. TaxJar) can pre-populate the rate during onboarding based on address, but admin must confirm — funeral service taxability varies by state and a generic API won't reflect jurisdiction-specific exemptions |
 | Commercial before full multi-tenant | #34 (tenant_id isolation) can be built standalone to enable manual onboarding of a paying customer before the full self-service SaaS stack is ready — validates the market with less upfront engineering |
+| Control number split columns over alphanumeric string | Storing `tenant_prefix` and `control_number` separately avoids string manipulation in `MAX()` queries at scale; display string assembled in the DTO layer |
+| Late binding for control number assignment | Number assigned at save time, not when the form opens — eliminates abandoned reservations and lock tables entirely |
+| Optimistic concurrency for control numbers | Unique constraint + single retry on `DataIntegrityViolationException`; concurrent saves are rare and a retry is cheaper than pessimistic locking |
+| Tenant prefix auto-derived from name | Generates a sensible default on signup without requiring manual input; customisable in settings for tenants who want a specific code |
+| Composite ID strategy for desktop offline | Keeps numeric `Long` PKs unchanged for the web app; `offline_sync_id` UUID isolates desktop-generated records until sync — no UUID migration needed across the whole schema |
+| Write-behind outbox for offline desktop sync | UI writes to local embedded DB first — network state never blocks the user; outbox queue drains in background when connectivity resumes |
+| Embedded DB (SQLite/H2) for desktop cache | ACID compliance prevents mid-write corruption on power loss; SQL queries on `sync_status` are trivial compared to manual JSON/CSV diffing |
 
 ---
 
@@ -249,7 +357,8 @@ JavaFX uses native Win32 window decorations but does not implement the Windows 1
 - Does billing roll up to the parent account or is each location billed separately?
 
 **Desktop**
-- How does offline sync work on the desktop — what is the conflict resolution strategy if a statement is edited both offline and online before sync?
+- Offline sync architecture is decided — see [Desktop Offline Sync Architecture](#desktop-offline-sync-architecture). New statement creation while offline is handled via outbox + late-binding control number assignment on sync.
+- What is the conflict resolution strategy if an existing statement is **edited** both offline (desktop) and online (web app) before sync? Last-write-wins is simplest but risks silent data loss; a merge/conflict UI is safer but complex.
 - Does the desktop app eventually get migrated to JWT auth, or is it sunsetted in favour of the web app?
 
 **Settings**
