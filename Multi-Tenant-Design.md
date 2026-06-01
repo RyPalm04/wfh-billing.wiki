@@ -292,6 +292,39 @@ Feature flags allow new functionality to be enabled per tenant before rolling ou
 
 ---
 
+## Observability and User Feedback
+
+### Web app — Hotjar
+
+Hotjar is added to the React web app at v3.0.0 for session recordings and heatmaps. Free tier (35 sessions/day) is sufficient for the initial paying customer base.
+
+- Initialised in production only — never in development or staging
+- Session recordings provide video replay of user interactions, eliminating the need to ask testers for reproduction steps
+- Heatmaps surface UI friction (misleading elements, rage-clicks indicating slow API responses)
+- Hotjar automatically masks keystrokes (`***`) — statement content is not captured in recordings
+
+### Feedback modal → GitHub Issues + session replay
+
+The web app feedback modal already routes submissions through the Spring Boot API to create GitHub Issues. At v3.0.0 this is extended to attach the Hotjar session replay URL automatically.
+
+On submit, the modal calls the Hotjar client API to retrieve the current recording URL before firing the request:
+
+```javascript
+if (window.hj) {
+  window.hj('value', (api) => {
+    recordingUrl = api.getRecording()?.url ?? null;
+  });
+}
+```
+
+The URL is included in the API payload and appended to the GitHub Issue body. If the daily session limit has been reached, `recordingUrl` is `null` and the issue is still created without it — no user-facing failure.
+
+### Desktop app
+
+Hotjar only operates in browser environments and cannot instrument the JavaFX desktop app. The existing in-app feedback dialog (routes to the same Spring Boot endpoint) remains the telemetry path for desktop users.
+
+---
+
 ## Desktop App — 2.x Polish
 
 Items deferred from v2.0.0 to avoid scope creep, but worth addressing before commercial launch or a major 2.x release.

@@ -95,6 +95,8 @@ Multi-tenant SaaS core. See [Multi-Tenant Design](Multi-Tenant-Design) for full 
 - API URL versioning — introduce `/v1` prefix globally via `WebMvcConfigurer` (breaking change, aligned with multi-tenant rollout)
 - Control number architecture — per-tenant `tenant_prefix` + sequential `control_number` split columns, late binding on save, optimistic concurrency retry
 - Desktop offline sync — write-behind outbox pattern, embedded DB cache, composite ID strategy (`offline_sync_id` UUID + numeric PK)
+- Hotjar integration (web app, production-only, free tier) — session recordings and heatmaps for beta observability
+- Extend feedback modal to capture and attach Hotjar session replay URL to GitHub Issues automatically
 - #34 Multi-tenant data isolation
 - #35 Authentication and user management
 - #36 Admin portal — tenant management
