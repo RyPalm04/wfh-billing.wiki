@@ -28,12 +28,13 @@ gantt
     axisFormat  %b %Y
 
     section Beta / v2.0.0
-    Fix #42 salesTaxRate NPE         :done, 2026-05-27, 2026-05-30
-    Fix #46 cold start latency       :done, 2026-05-27, 2026-05-30
-    Build #44 settings page          :active, 2026-05-27, 2026-05-30
-    Beta validation                  :2026-05-29, 2026-05-30
-    Code cleanup (Refactoring Work)  :2026-06-01, 2026-06-30
-    v2.0.0 prod release              :milestone, 2026-06-30, 1d
+    Fix #42 salesTaxRate NPE              :done, 2026-05-27, 2026-05-30
+    Fix #46 cold start latency            :done, 2026-05-27, 2026-05-30
+    #33 Sortable statement list           :done, 2026-05-27, 2026-06-01
+    #56 Code cleanup (Refactoring Work)   :done, 2026-05-27, 2026-06-01
+    Build #44 settings page               :active, 2026-05-27, 2026-06-30
+    Beta validation                       :2026-06-15, 2026-06-30
+    v2.0.0 prod release                   :milestone, 2026-06-30, 1d
 
     section v3.0.0 — Multi-tenant
     #35 Auth and user management     :2026-06-01, 2026-07-15
@@ -42,7 +43,8 @@ gantt
     #40 License key validation       :2026-09-01, 2026-09-30
     #36 Admin portal                 :2026-09-15, 2026-10-31
     #38 Custom branding              :2026-10-01, 2026-10-31
-    #44 Settings — per tenant        :2026-10-15, 2026-11-15
+    #43 Sales tax rate per tenant    :2026-10-15, 2026-11-15
+    #71 Settings — per tenant         :2026-10-15, 2026-11-15
     #41 Tenant catalog + PDF         :2026-10-15, 2026-11-15
     v3.0.0 release                   :milestone, 2026-11-15, 1d
 
@@ -105,7 +107,7 @@ Multi-tenant SaaS core. See [Multi-Tenant Design](Multi-Tenant-Design) for full 
 - #40 License key / access validation
 - #41 Tenant-managed catalog with dynamic PDF support
 - #43 Configurable sales tax rate per tenant
-- #44 Settings extended to per-tenant scope
+- #71 Settings extended to per-tenant scope (see #44 for single-tenant foundation)
 - #45 Multi-location support (backlog — evaluate before finalizing data model)
 
 **Commercial launch at v3.0.0.**
