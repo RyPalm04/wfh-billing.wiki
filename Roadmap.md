@@ -25,61 +25,61 @@ See the [Roadmap view on GitHub Projects](https://github.com/users/RyPalm04/proj
 
 ```mermaid
 gantt
-    title WFH Billing Release Timeline
-    dateFormat  YYYY-MM-DD
-    axisFormat  %b %Y
+      title WFH Billing Release Timeline
+      dateFormat  YYYY-MM-DD
+      axisFormat  %b %Y
 
-    section Beta / v2.0.0
-    Fix #42 salesTaxRate NPE              :done, 2026-05-27, 2026-05-30
-    Fix #46 cold start latency            :done, 2026-05-27, 2026-05-30
-    #33 Sortable statement list           :done, 2026-05-27, 2026-06-01
-    #56 Code cleanup (Refactoring Work)   :done, 2026-05-27, 2026-06-01
-    Build #44 settings page               :active, 2026-05-27, 2026-06-30
-    Beta validation                       :2026-06-15, 2026-06-30
-    v2.0.0 prod release                   :milestone, 2026-06-30, 1d
+      section Beta / v2.0.0
+      Fix #42 salesTaxRate NPE              :done, 2026-05-27, 2026-05-30
+      Fix #46 cold start latency            :done, 2026-05-27, 2026-05-30
+      #33 Sortable statement list           :done, 2026-05-27, 2026-06-01
+      #56 Code cleanup (Refactoring Work)   :done, 2026-05-27, 2026-06-01
+      Build #44 settings page               :active, 2026-05-27, 2026-06-30
+      Beta validation                       :2026-06-15, 2026-06-30
+      v2.0.0 prod release                   :milestone, 2026-06-30, 1d
 
-    section v3.0.0 — Multi-tenant
-    #35 Auth and user management     :2026-06-01, 2026-07-15
-    #34 Data isolation               :2026-07-01, 2026-08-15
-    #37 Billing and payments         :2026-08-01, 2026-09-15
-    #40 License key validation       :2026-09-01, 2026-09-30
-    #36 Admin portal                 :2026-09-15, 2026-10-31
-    #38 Custom branding              :2026-10-01, 2026-10-31
-    #43 Sales tax rate per tenant    :2026-10-15, 2026-11-15
-    #71 Settings — per tenant        :2026-10-15, 2026-11-15
-    #41 Tenant catalog + PDF         :2026-10-15, 2026-11-15
-    v3.0.0 release                   :milestone, 2026-11-15, 1d
+      section v3.0.0 — Multi-tenant
+      #35 Auth and user management     :done, 2026-06-01, 2026-06-03
+      #34 Data isolation               :2026-06-03, 2026-06-10
+      #37 Billing and payments         :2026-06-10, 2026-07-08
+      #40 License key validation       :2026-06-24, 2026-07-08
+      #36 Admin portal                 :2026-07-08, 2026-08-05
+      #38 Custom branding              :2026-07-15, 2026-08-01
+      #43 Sales tax rate per tenant    :2026-08-01, 2026-08-15
+      #71 Settings — per tenant        :2026-08-01, 2026-08-15
+      #41 Tenant catalog + PDF         :2026-08-01, 2026-08-15
+      v3.0.0 release                   :milestone, 2026-08-15, 1d
 
-    section v3.x — Enhancements
-    #47 Statement templates          :2026-11-16, 2026-12-15
-    #48 Statement duplication        :2026-11-16, 2026-12-01
-    #49 Internal notes               :2026-12-01, 2026-12-15
-    #50 Reorder catalog items        :2026-12-15, 2027-01-15
-    #51 Enable/disable catalog items :2026-12-15, 2027-01-15
-    GPL generation                   :2026-12-15, 2027-01-15
-    v3.x release                     :milestone, 2027-01-15, 1d
+      section v3.x — Enhancements
+      #47 Statement templates          :2026-08-16, 2026-09-01
+      #48 Statement duplication        :2026-08-16, 2026-09-01
+      #49 Internal notes               :2026-09-01, 2026-09-15
+      #50 Reorder catalog items        :2026-09-01, 2026-09-30
+      #51 Enable/disable catalog items :2026-09-01, 2026-09-30
+      GPL generation                   :2026-09-01, 2026-10-01
+      v3.x release                     :milestone, 2026-10-01, 1d
 
-    section v4.0.0 — Reporting and UX
-    #52 Reporting dashboard          :2027-01-16, 2027-02-28
-    #53 Email PDF from app           :2027-02-01, 2027-02-28
-    #54 Statement status tracking    :2027-02-15, 2027-03-15
-    #55 Audit log                    :2027-03-01, 2027-03-31
-    v4.0.0 release                   :milestone, 2027-03-31, 1d
+      section v4.0.0 — Reporting and UX
+      #52 Reporting dashboard          :2026-10-01, 2026-11-01
+      #53 Email PDF from app           :2026-10-15, 2026-11-01
+      #54 Statement status tracking    :2026-11-01, 2026-11-21
+      #55 Audit log                    :2026-11-15, 2026-12-15
+      v4.0.0 release                   :milestone, 2026-12-15, 1d
 
-    section v4.x — Compliance
-    FTC itemization validation       :2027-04-01, 2027-05-15
-    Disclosure acknowledgment        :2027-04-01, 2027-05-31
-    FTC audit trail                  :2027-05-01, 2027-06-15
-    v4.x release                     :milestone, 2027-06-15, 1d
+      section v4.x — Compliance
+      FTC itemization validation       :2026-12-16, 2027-01-15
+      Disclosure acknowledgment        :2026-12-16, 2027-01-31
+      FTC audit trail                  :2027-01-15, 2027-02-15
+      v4.x release                     :milestone, 2027-02-15, 1d
 
-    section v5.0.0 — AR and Family Portal
-    Accounts receivable              :2027-06-16, 2027-09-30
-    Family portal                    :2027-08-01, 2027-11-30
-    v5.0.0 release                   :milestone, 2027-11-30, 1d
+      section v5.0.0 — AR and Family Portal
+      Accounts receivable              :2027-02-16, 2027-05-01
+      Family portal                    :2027-04-01, 2027-07-01
+      v5.0.0 release                   :milestone, 2027-07-01, 1d
 
-    section Commercial target
-    Commercially available           :milestone, 2026-11-15, 1d
-    April 2027 target                :milestone, 2027-04-01, 1d
+      section Commercial target
+      Commercially available           :milestone, 2026-08-15, 1d
+      March 2027 target                :milestone, 2027-04-01, 1d
 ```
 
 ---
