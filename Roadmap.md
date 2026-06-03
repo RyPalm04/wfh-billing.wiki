@@ -79,7 +79,6 @@ gantt
 
       section Commercial target
       Commercially available           :milestone, 2026-08-15, 1d
-      April 2027 target                :milestone, 2027-04-01, 1d
 ```
 
 ---
