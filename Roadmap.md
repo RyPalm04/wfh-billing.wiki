@@ -8,11 +8,11 @@
 |-----------|-------------|--------|
 | Beta | Bug fixes and settings page — validate before prod | May 2026 |
 | v2.0.0 | Production release — single tenant, portfolio-ready | June 2026 |
-| v3.0.0 | Multi-tenant SaaS — core infrastructure and self-service onboarding | November 2026 |
-| v3.x | Statement and catalog management enhancements + FTC GPL generation | January 2027 |
-| v4.0.0 | Reporting, UX, and audit features | March 2027 |
-| v4.x | FTC Funeral Rule compliance tooling | June 2027 |
-| v5.0.0 | Accounts receivable and family portal | December 2027 |
+| v3.0.0 | Multi-tenant SaaS — core infrastructure and self-service onboarding | August 2026 |
+| v3.x | Statement and catalog management enhancements + FTC GPL generation | October 2026 |
+| v4.0.0 | Reporting, UX, and audit features | December 2026 |
+| v4.x | FTC Funeral Rule compliance tooling | February 2027 |
+| v5.0.0 | Accounts receivable and family portal | July 2027 |
 | Mobile | Mobile app — future consideration | TBD |
 
 **Commercial launch at end of v3.0.0.** v3.x and beyond are active development while customers are already paying.
@@ -79,7 +79,7 @@ gantt
 
       section Commercial target
       Commercially available           :milestone, 2026-08-15, 1d
-      March 2027 target                :milestone, 2027-04-01, 1d
+      April 2027 target                :milestone, 2027-04-01, 1d
 ```
 
 ---
